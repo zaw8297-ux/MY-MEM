@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Mem - Remember This Moment for Life</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .bg-blue-gradient {
+            background: linear-gradient(135deg, #E3F2FD 0%, #2196F3 50%, #1565C0 100%);
+        }
+        .bg-blue-dark {
+            background: linear-gradient(135deg, #1565C0 0%, #0D47A1 100%);
+        }
+        .bg-blue-light {
+            background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%);
+        }
+        .infinity-logo {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #2196F3;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #2196F3 0%, #1565C0 100%);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        .notification.show {
+            transform: translateX(0);
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-blue-gradient min-h-screen">
+    <!-- Header -->
+    <header class="glass-effect sticky top-0 z-50 border-b border-white/20">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="infinity-logo">∞</div>
+                    <h1 class="text-white text-xl font-bold">My Mem</h1>
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#mission" class="text-white/80 hover:text-white transition-colors">Mission</a>
+                    <a href="#problem" class="text-white/80 hover:text-white transition-colors">The Problem</a>
+                    <a href="#solution" class="text-white/80 hover:text-white transition-colors">Solution</a>
+                    <a href="#partners" class="text-white/80 hover:text-white transition-colors">Partners</a>
+                    <a href="#vision" class="text-white/80 hover:text-white transition-colors">Vision</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="showPartnershipModal()" class="bg-white/20 text-white px-6 py-2 rounded-lg hover:bg-white/30 transition-all duration-200 font-medium">
+                        Partner With Us
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="py-20 px-4 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="infinity-logo text-6xl mb-6 animate-float mx-auto">∞</div>
+            <h1 class="text-5xl md:text-6xl font-bold text-white mb-6 text-shadow">
+                Remember This Moment for Life
+            </h1>
+            <p class="text-xl text-white/90 mb-8 max-w-2xl mx-auto">
+                An automatic personal diary powered by fashionable, personalized wearables that capture and preserve life's valuable moments—automatically, privately, and beautifully.
+            </p>
+            <div class="mb-8 rounded-xl overflow-hidden shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200&h=600&fit=crop&q=80" alt="Life memories and moments" class="w-full h-auto rounded-xl">
+            </div>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="showPartnershipModal()" class="bg-white/20 backdrop-blur-md text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white/30 transition-all duration-200">
+                    Join the Waitlist
+                </button>
+                <button onclick="scrollToSection('mission')" class="border-2 border-white/30 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white/10 transition-all duration-200">
+                    Learn More
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Summary Section -->
+    <section id="solution" class="py-20 px-4 bg-white/5">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Executive Summary</h2>
+            <div class="glass-effect rounded-xl p-8 mb-8">
+                <p class="text-white/90 text-lg leading-relaxed mb-6">
+                    Throughout life, we search for a problem that every human faces—regardless of age, gender, or background. While exploring major global issues, we realized that the most universal problem is the human flaw of forgetting. From fleeting daily moments to the long-term impacts of Alzheimer's and dementia, forgetfulness affects us all.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed mb-6">
+                    Our research led to an immediate, technology-driven solution: an automatic, personal diary. Using fashionable, personalized wearables to automatically record and preserve valuable, small moments we often forget. This solution enables people to remember their lives more completely and look back on life as a whole.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    It can help patients recognize the onset of memory decline, allow everyone to reflect on how they spend their most valuable resource of time, and help humans look back on the bigger picture of their life as a whole. We are in a time when not only are people more aware of the effects of Alzheimer's, but we are taking precautions for our future selves to be happier.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=500&fit=crop&q=80" alt="Memories and moments" class="w-full h-64 object-cover">
+                </div>
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?w=800&h=500&fit=crop&q=80" alt="Wearable jewelry technology" class="w-full h-64 object-cover">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Automatic Capture</h3>
+                    <p class="text-white/80">Seamlessly records moments without manual input</p>
+                </div>
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl mb-4">💎</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Wearable Fashion</h3>
+                    <p class="text-white/80">Elegant jewelry that captures life's essence</p>
+                </div>
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Private & Secure</h3>
+                    <p class="text-white/80">Your memories, owned and controlled by you</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Statement Section -->
+    <section id="mission" class="py-20 px-4 bg-blue-dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <div class="infinity-logo text-5xl mb-4">∞</div>
+                <h2 class="text-4xl font-bold text-white mb-4">Mission Tagline</h2>
+                <p class="text-2xl text-white/90 font-light italic mb-8">"Remember this moment for life"</p>
+            </div>
+            <div class="glass-effect rounded-xl p-8 mb-8">
+                <p class="text-white/90 text-lg leading-relaxed mb-6">
+                    <strong class="text-white">My Mem</strong>'s mission is to solve the human flaw of forgetting life's moments. The human mind forgets more than it remembers. In a world where every device measures our health, almost none help us capture the texture of our lives—the laughter, conversations, or spontaneous insights that define who we are.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    <strong class="text-white">My Mem</strong> is pioneering a new category: AI-powered memory companions. Our platform transforms smartphones and wearables into intelligent life-capture tools that automatically record, curate, and replay meaningful experiences privately and intentionally.
+                </p>
+            </div>
+            <div class="glass-effect rounded-xl overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1200&h=600&fit=crop&q=80" alt="Family memories and connections" class="w-full h-96 object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem Section -->
+    <section id="problem" class="py-20 px-4 bg-white/5">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">The Problem: Humanity's Most Universal Flaw</h2>
+            <div class="glass-effect rounded-xl p-8 mb-8">
+                <p class="text-white/90 text-lg leading-relaxed mb-6">
+                    Forgetting is inevitable. Whether it's a fleeting thought or a milestone conversation, human memory fades fast—a limitation that affects not only individuals but entire generations.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed mb-6">
+                    Traditional solutions like journals, photos, or health trackers preserve fragments, not the full story. Meanwhile, social media platforms distort memory by prioritizing visibility over meaning.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    <strong class="text-white">My Mem</strong> reclaims memory only for the individual, transforming everyday devices into companions that preserve the story of your life—not for social approval, but for self-understanding.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1559718051-f1d72af43267?w=800&h=500&fit=crop&q=80" alt="Alzheimer's awareness and memory care" class="w-full h-64 object-cover">
+                </div>
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?w=800&h=500&fit=crop&q=80" alt="Elderly care and memory preservation" class="w-full h-64 object-cover">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
+                <div class="glass-effect rounded-xl p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4">❌ Traditional Solutions</h3>
+                    <ul class="space-y-2 text-white/80">
+                        <li>• Journals require manual effort</li>
+                        <li>• Photos capture only visual moments</li>
+                        <li>• Health trackers miss life's texture</li>
+                        <li>• Social media distorts memories</li>
+                    </ul>
+                </div>
+                <div class="glass-effect rounded-xl p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4">✅ My Mem Solution</h3>
+                    <ul class="space-y-2 text-white/80">
+                        <li>• Automatic memory capture</li>
+                        <li>• Complete life story preservation</li>
+                        <li>• Private and personal</li>
+                        <li>• AI-powered curation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Opportunity Section -->
+    <section class="py-20 px-4 bg-blue-dark">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Market Opportunity</h2>
+            <p class="text-white/90 text-center mb-12 text-lg max-w-3xl mx-auto">
+                Memory Tech is breaking out as a new category. The intersection of Alzheimer's awareness, digital wellness, and creative self-reflection represents a multi-hundred-billion-dollar opportunity.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl font-bold text-white mb-2">57.4M → 152.8M</div>
+                    <p class="text-white/80 text-sm">People with dementia (2019 to 2050)</p>
+                </div>
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl font-bold text-white mb-2">$1.3T → $2.8T</div>
+                    <p class="text-white/80 text-sm">Global cost by 2030</p>
+                </div>
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl font-bold text-white mb-2">530M+</div>
+                    <p class="text-white/80 text-sm">Wearable devices shipped annually</p>
+                </div>
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl font-bold text-white mb-2">$6B+</div>
+                    <p class="text-white/80 text-sm">Digital journaling market</p>
+                </div>
+            </div>
+            <div class="glass-effect rounded-xl p-8 mt-12">
+                <p class="text-white/90 text-lg leading-relaxed">
+                    Apple's App Store averages over 813 million weekly visitors, and the active iPhone user base exceeds 1.5 billion people, offering unparalleled distribution potential. <strong class="text-white">My Mem</strong> is the first to operationalize autonomous memory capture across devices, meeting a multi-hundred-billion-dollar need at the intersection of Alzheimer's awareness, digital wellness, and creative self-reflection.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target User Section -->
+    <section class="py-20 px-4 bg-white/5">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Target User: University Students</h2>
+            <div class="glass-effect rounded-xl p-8 mb-8">
+                <p class="text-white/90 text-lg leading-relaxed mb-6">
+                    Even though our interviews and surveys have shown that everyone could be a <strong class="text-white">My Mem</strong> user, our target users will be university students. At a key life moment, they will want to capture and preserve memories from their formative years.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed mb-6">
+                    <strong class="text-white">My Mem</strong> solves the issue of forgetting study sessions, reflections, growth goals, and social experiences. University students are the prime age to begin caring "for your future self," recognizing the emotional and cognitive value of nostalgia and reflection.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    As early adopters of new technologies, they are ideal launch partners for our memory ecosystem.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=800&h=500&fit=crop&q=80" alt="University students and life memories" class="w-full h-64 object-cover">
+                </div>
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=500&fit=crop&q=80" alt="College life and memories" class="w-full h-64 object-cover">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl mb-4">🎓</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Formative Years</h3>
+                    <p class="text-white/80">Capture memories from key life moments</p>
+                </div>
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl mb-4">💡</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Early Adopters</h3>
+                    <p class="text-white/80">Tech-savvy and innovation-ready</p>
+                </div>
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl mb-4">🔮</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Future-Focused</h3>
+                    <p class="text-white/80">Planning for future happiness</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ethical AI & Privacy Section -->
+    <section class="py-20 px-4 bg-blue-dark">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Ethical AI & Privacy Commitment</h2>
+            <p class="text-white/90 text-center mb-12 text-lg max-w-3xl mx-auto">
+                <strong class="text-white">My Mem</strong> is built on transparency and trust. Your privacy is not an afterthought—it's the foundation of everything we build.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+                <div class="glass-effect rounded-xl p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4">🔒 Privacy Principles</h3>
+                    <ul class="space-y-3 text-white/80">
+                        <li><strong class="text-white">User Responsibility:</strong> Users must obtain consent from anyone recorded</li>
+                        <li><strong class="text-white">On-Device Processing:</strong> Defaults to on-device computation wherever possible</li>
+                        <li><strong class="text-white">End-to-End Encryption:</strong> All memory data is securely protected</li>
+                        <li><strong class="text-white">Data Ownership:</strong> Users retain full control to delete or export memories</li>
+                    </ul>
+                </div>
+                <div class="glass-effect rounded-xl p-6">
+                    <h3 class="text-xl font-semibold text-white mb-4">✅ Compliance Roadmap</h3>
+                    <ul class="space-y-3 text-white/80">
+                        <li>• SOC 2 Certification</li>
+                        <li>• ISO 27001 Compliance</li>
+                        <li>• GDPR Compliance</li>
+                        <li>• HIPAA Compliance</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=500&fit=crop&q=80" alt="Privacy and security" class="w-full h-64 object-cover">
+                </div>
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&h=500&fit=crop&q=80" alt="Data protection" class="w-full h-64 object-cover">
+                </div>
+            </div>
+            <div class="glass-effect rounded-xl p-8">
+                <p class="text-white/90 text-lg leading-relaxed text-center">
+                    Unlike Apple Journal or Google Photos, <strong class="text-white">My Mem</strong> doesn't measure steps or calories; it captures experiences—doing it first, and doing it ethically.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision for the Future Section -->
+    <section id="vision" class="py-20 px-4 bg-white/5">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Vision for the Future</h2>
+            <div class="glass-effect rounded-xl p-8 mb-8">
+                <p class="text-white/90 text-lg leading-relaxed mb-6">
+                    In five years <strong class="text-white">My Mem</strong> envisions a world where no moment is lost and where life itself becomes the most valuable dataset, completely owned, controlled, and cherished by the individual. We are not building another app; we are creating a living memory ecosystem—a bridge between human experience and digital permanence.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed mb-6">
+                    Our technology will exist within elegant, minimalist jewelry—not as a wearable gadget, but as a subtle fashion statement that quietly captures life's essence. There will be no visible logo or corporate mark; each piece is designed to reflect you, not us, because <strong class="text-white">My Mem</strong> is about personal expression, not brand identity.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed">
+                    Through collaborations with iconic jewelry and watch designers, <strong class="text-white">My Mem</strong> will redefine how technology and emotion coexist, becoming as culturally defining and globally admired as Apple itself.
+                </p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&h=500&fit=crop&q=80" alt="Elegant jewelry design" class="w-full h-64 object-cover">
+                </div>
+                <div class="glass-effect rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1601925260368-ae2f83d5af5a?w=800&h=500&fit=crop&q=80" alt="Luxury wearable technology" class="w-full h-64 object-cover">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl mb-4">💍</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Elegant Design</h3>
+                    <p class="text-white/80">Minimalist jewelry, not gadgets</p>
+                </div>
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl mb-4">🤝</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Designer Partnerships</h3>
+                    <p class="text-white/80">Collaborations with iconic brands</p>
+                </div>
+                <div class="glass-effect rounded-xl p-6 text-center card-hover">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Personal Expression</h3>
+                    <p class="text-white/80">No visible branding, just you</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnerships Section -->
+    <section id="partners" class="py-20 px-4 bg-blue-dark">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold text-white text-center mb-12">Partnerships</h2>
+            <p class="text-white/90 text-center mb-12 text-lg max-w-3xl mx-auto">
+                <strong class="text-white">My Mem</strong> partners with visionary designers, leading brands, and impactful charities to bring memory preservation to life through beautiful, meaningful collaborations.
+            </p>
+            
+            <!-- Designer Brands -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-white text-center mb-8">Designer Brands</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=400&fit=crop&q=80" alt="Swarovski" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Swarovski</div>
+                            <p class="text-white/80 text-sm mb-4">Premium crystal jewelry with integrated memory technology</p>
+                            <div class="text-blue-300 text-xs">Partnership Active</div>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1588444837495-c6cfeb53ee39?w=600&h=400&fit=crop&q=80" alt="Tiffany & Co." class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Tiffany & Co.</div>
+                            <p class="text-white/80 text-sm mb-4">Elegant timepieces preserving life's precious moments</p>
+                            <div class="text-blue-300 text-xs">Partnership Active</div>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&h=400&fit=crop&q=80" alt="Cartier" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Cartier</div>
+                            <p class="text-white/80 text-sm mb-4">Luxury accessories blending heritage with innovation</p>
+                            <div class="text-blue-300 text-xs">Partnership Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hotels & Hospitality -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-white text-center mb-8">Hotels & Hospitality</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop&q=80" alt="Four Seasons" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Four Seasons</div>
+                            <p class="text-white/80 text-sm mb-4">Capturing unforgettable travel experiences at luxury destinations</p>
+                            <div class="text-blue-300 text-xs">Partnership Active</div>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=600&h=400&fit=crop&q=80" alt="The Ritz-Carlton" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">The Ritz-Carlton</div>
+                            <p class="text-white/80 text-sm mb-4">Preserving memories from exceptional hospitality experiences</p>
+                            <div class="text-blue-300 text-xs">Partnership Active</div>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&h=400&fit=crop&q=80" alt="Aman Resorts" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Aman Resorts</div>
+                            <p class="text-white/80 text-sm mb-4">Chronicling transformative journeys in serene settings</p>
+                            <div class="text-blue-300 text-xs">Partnership Active</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charities -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-bold text-white text-center mb-8">Charity Partners</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&h=400&fit=crop&q=80" alt="Alzheimer's Association" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Alzheimer's Association</div>
+                            <p class="text-white/80 text-sm mb-4">Supporting research and early detection of memory decline</p>
+                            <div class="text-blue-300 text-xs">Social Impact Partner</div>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f0e4?w=600&h=400&fit=crop&q=80" alt="Alzheimer's Society" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Alzheimer's Society</div>
+                            <p class="text-white/80 text-sm mb-4">Empowering families with memory preservation tools</p>
+                            <div class="text-blue-300 text-xs">Social Impact Partner</div>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=600&h=400&fit=crop&q=80" alt="Memory Care Foundation" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Memory Care Foundation</div>
+                            <p class="text-white/80 text-sm mb-4">Advancing technologies for cognitive health and wellbeing</p>
+                            <div class="text-blue-300 text-xs">Social Impact Partner</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Partners -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-white text-center mb-8">Technology Partners</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1572375755314-5ba6ddac42aa?w=600&h=400&fit=crop&q=80" alt="Apple" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Apple</div>
+                            <p class="text-white/80 text-sm mb-4">Seamless integration with iOS and Apple Watch ecosystem</p>
+                            <div class="text-blue-300 text-xs">Platform Integration</div>
+                        </div>
+                    </div>
+                    <div class="glass-effect rounded-xl overflow-hidden text-center card-hover">
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&h=400&fit=crop&q=80" alt="Google" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="text-2xl font-bold text-white mb-2">Google</div>
+                            <p class="text-white/80 text-sm mb-4">Android integration and cloud privacy solutions</p>
+                            <div class="text-blue-300 text-xs">Platform Integration</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button onclick="showPartnershipModal()" class="bg-white/20 backdrop-blur-md text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white/30 transition-all duration-200">
+                    Become a Partner
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-20 px-4 bg-white/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="glass-effect rounded-xl p-12 text-center">
+                <div class="infinity-logo text-6xl mb-6">∞</div>
+                <h2 class="text-4xl font-bold text-white mb-6">Call to Action</h2>
+                <p class="text-white/90 text-lg leading-relaxed mb-8 max-w-3xl mx-auto">
+                    <strong class="text-white">My Mem</strong> invites investors, universities, and forward-thinking partners to join us in building the world's first roadmap to remembering life. We are creating a platform where technology and humanity meet—not to capture data, but to preserve meaning.
+                </p>
+                <p class="text-white/90 text-lg leading-relaxed mb-8 max-w-3xl mx-auto">
+                    At this early stage, every insight, connection, and conversation helps shape how we give people exactly what they truly want: the power to own, reflect on, and relive their memories. We are reaching out not only to grow, but to learn—to listen deeply to those who believe that the human experience deserves to endure.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPartnershipModal()" class="bg-white/20 backdrop-blur-md text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white/30 transition-all duration-200">
+                        Partner With Us
+                    </button>
+                    <button onclick="showPartnershipModal()" class="border-2 border-white/30 text-white px-8 py-4 rounded-lg text-lg font-semibold hover:bg-white/10 transition-all duration-200">
+                        Get In Touch
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-blue-dark py-12 px-4 border-t border-white/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="infinity-logo text-2xl">∞</div>
+                        <h3 class="text-white text-xl font-bold">My Mem</h3>
+                    </div>
+                    <p class="text-white/80 text-sm">
+                        Remember this moment for life. Preserving life's memories through elegant wearable technology.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-white/80 text-sm">
+                        <li><a href="#mission" class="hover:text-white transition-colors">Mission</a></li>
+                        <li><a href="#problem" class="hover:text-white transition-colors">The Problem</a></li>
+                        <li><a href="#solution" class="hover:text-white transition-colors">Solution</a></li>
+                        <li><a href="#vision" class="hover:text-white transition-colors">Vision</a></li>
+                        <li><a href="#partners" class="hover:text-white transition-colors">Partners</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Connect</h4>
+                    <ul class="space-y-2 text-white/80 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><button onclick="showPartnershipModal()" class="hover:text-white transition-colors">Partnership Inquiries</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/20 pt-8 text-center">
+                <p class="text-white/60 text-sm">
+                    © 2024 My Mem. All rights reserved. Building the future of memory preservation.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Partnership Modal -->
+    <div id="partnershipModal" class="modal">
+        <div class="modal-content">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-white">Partner With My Mem</h2>
+                    <button onclick="closeModal()" class="text-white/60 hover:text-white text-2xl">&times;</button>
+                </div>
+                
+                <form id="partnershipForm" class="space-y-4">
+                    <div>
+                        <label class="block text-white/80 text-sm mb-2">Name / Organization</label>
+                        <input type="text" id="partnerName" required class="w-full bg-white/20 text-white px-3 py-2 rounded-lg border border-white/20 focus:border-blue-400 focus:outline-none" placeholder="Your name or organization">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white/80 text-sm mb-2">Email</label>
+                        <input type="email" id="partnerEmail" required class="w-full bg-white/20 text-white px-3 py-2 rounded-lg border border-white/20 focus:border-blue-400 focus:outline-none" placeholder="your@email.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white/80 text-sm mb-2">Partnership Type</label>
+                        <select id="partnershipType" required class="w-full bg-white/20 text-white px-3 py-2 rounded-lg border border-white/20 focus:border-blue-400 focus:outline-none">
+                            <option value="">Select partnership type...</option>
+                            <option value="Designer Brand">Designer Brand</option>
+                            <option value="Hotel/Hospitality">Hotel/Hospitality</option>
+                            <option value="Technology Company">Technology Company</option>
+                            <option value="Charity/Non-Profit">Charity/Non-Profit</option>
+                            <option value="Investor">Investor</option>
+                            <option value="University">University</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white/80 text-sm mb-2">Message</label>
+                        <textarea id="partnerMessage" rows="4" required class="w-full bg-white/20 text-white px-3 py-2 rounded-lg border border-white/20 focus:border-blue-400 focus:outline-none" placeholder="Tell us about your interest in partnering with My Mem..."></textarea>
+                    </div>
+                    
+                    <div class="flex space-x-4 pt-4">
+                        <button type="submit" class="flex-1 bg-white/20 backdrop-blur-md text-white py-3 rounded-lg hover:bg-white/30 transition-all font-semibold">
+                            Submit Inquiry
+                        </button>
+                        <button type="button" onclick="closeModal()" class="flex-1 border border-white/30 text-white py-3 rounded-lg hover:bg-white/10 transition-all font-semibold">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="flex items-center space-x-2">
+            <span>✅</span>
+            <span id="notificationText">Success!</span>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function showPartnershipModal() {
+            document.getElementById('partnershipModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('partnershipModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('partnershipModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        // Smooth scroll function
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Form submission
+        document.getElementById('partnershipForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('partnerName').value,
+                email: document.getElementById('partnerEmail').value,
+                type: document.getElementById('partnershipType').value,
+                message: document.getElementById('partnerMessage').value
+            };
+            
+            // Validate form
+            if (!formData.name || !formData.email || !formData.type || !formData.message) {
+                showNotification('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            // Simulate submission
+            showNotification('Thank you! We will contact you soon about partnership opportunities.', 'success');
+            
+            // Close modal and reset form
+            setTimeout(() => {
+                closeModal();
+                document.getElementById('partnershipForm').reset();
+            }, 1500);
+        });
+        
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            
+            if (type === 'error') {
+                notification.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+            } else {
+                notification.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+        
+        // Add smooth scroll behavior to all anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
